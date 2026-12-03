@@ -1,0 +1,15 @@
+<div class="auth-layout"><section class="auth-main"><a class="auth-brand" routerLink="/"><span class="brand-name">game<span>hub</span></span></a><div class="auth-card">
+  @if (isRecovering()) { <button type="button" class="auth-back" (click)="isRecovering.set(false); message.set('')">← Назад</button><span class="eyebrow">Восстановление доступа</span><h1>Вернись<br>в игру<span>.</span></h1><p class="auth-intro">Укажи почту, которую использовал при регистрации. Мы покажем статус запроса.</p> }
+  @else { <span class="eyebrow">{{ isRegister() ? 'Новое приключение' : 'Рады снова видеть' }}</span>@if (isRegister()) { <h1>Создай свой<br>аккаунт.</h1> } @else { <h1>С возвращением<br>в игру.</h1> }<p class="auth-intro">{{ isRegister() ? 'Присоединяйся к игровому миру, находи друзей и собирай свою коллекцию.' : 'Войди, чтобы увидеть свои игры, отзывы и сохранённые истории.' }}</p> }
+  <form (ngSubmit)="submit()">
+    @if (isRegister() && !isRecovering()) { <label class="auth-field"><span>Никнейм</span><input [ngModel]="nickname()" (ngModelChange)="nickname.set($event)" name="nickname" required minlength="2" maxlength="24" placeholder="Например, PixelPilot" autocomplete="nickname"></label> }
+    <label class="auth-field"><span>Электронная почта</span><input [ngModel]="email()" (ngModelChange)="email.set($event)" name="email" required type="email" autocomplete="email" placeholder="you@example.com"></label>
+    @if (!isRecovering()) { <label class="auth-field"><span>Пароль</span><input [ngModel]="password()" (ngModelChange)="password.set($event)" name="password" required [minlength]="isRegister() ? 6 : 1" type="password" autocomplete="{{ isRegister() ? 'new-password' : 'current-password' }}" placeholder="Не менее 6 символов"></label> }
+    @if (!isRegister() && !isRecovering()) { <button type="button" class="forgot-link" (click)="isRecovering.set(true); message.set('')">Забыли пароль?</button> }
+    @if (message()) { <p class="auth-message" [class.success]="isRecovering()">{{ message() }}</p> }
+    <button class="button button-primary auth-submit" type="submit">{{ isRecovering() ? 'Восстановить доступ' : isRegister() ? 'Создать аккаунт' : 'Войти в аккаунт' }} </button>
+  </form>
+  @if (!isRegister() && !isRecovering()) { <div class="demo-divider"><span>или</span></div><button type="button" class="demo-login" (click)="useDemoAccount()">Войти в демо-аккаунт</button><div class="demo-credentials"><span>ПОПРОБОВАТЬ ДЕМО</span><code>player@gamehub.ru</code><code>player123</code></div> }
+  @if (!isRecovering()) { <p class="auth-switch">{{ isRegister() ? 'Уже есть аккаунт?' : 'Впервые в Game Hub?' }} <a [routerLink]="isRegister() ? '/login' : '/register'">{{ isRegister() ? 'Войти' : 'Создать аккаунт' }} </a></p> }
+  <p class="auth-note">Это демонстрационный прототип. Пароли хранятся локально только на этом устройстве.</p>
+</div></section></div>

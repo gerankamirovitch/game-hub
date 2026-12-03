@@ -1,0 +1,60 @@
+<section class="hero-wrap">
+  <div class="hero-copy">
+    <div class="eyebrow"><span class="eyebrow-dot"></span> Подборки · оценки · отзывы</div>
+    <h1>Найди игру<br><em>под себя.</em></h1>
+    <p class="hero-lead">Большой мир игр — в одном месте. Открывай новые вселенные, сохраняй любимое и будь в курсе событий.</p>
+    <div class="hero-actions">
+      <a class="button button-primary" href="#catalog">Открыть каталог</a>
+      <a class="button button-quiet" routerLink="/news">Читать новости</a>
+    </div>
+  </div>
+  <a class="hero-feature" [routerLink]="['/game', featuredGame.id]" [attr.aria-label]="'Открыть страницу ' + featuredGame.title">
+    <div class="feature-art" [style.background]="featuredGame.color"></div>
+    <div class="feature-overlay"></div>
+    <div class="feature-content"><span class="feature-kicker">Подборка Game Hub</span><h2>{{ featuredGame.title }}</h2><p>За гранью известной галактики</p><div class="feature-bottom"><span class="score-pill">★ {{ featuredGame.score.toFixed(1) }}</span><span>{{ featuredGame.genre }} · Приключения</span></div></div>
+  </a>
+</section>
+
+<section class="catalog-section" id="catalog">
+  <div class="section-heading">
+    <div><div class="eyebrow section-eyebrow"><span class="eyebrow-dot"></span> Подбери игру</div><h2>Каталог игр</h2></div>
+    <a class="text-link" routerLink="/catalog">Весь каталог</a>
+  </div>
+  <div class="genre-row" aria-label="Фильтр по жанру">
+    @for (item of genres; track item) { <button type="button" class="genre-chip" [class.selected]="genre() === item" (click)="genre.set(item); visibleCount.set(6)">{{ item }}</button> }
+  </div>
+  <div class="filter-panel">
+    <label class="filter-search"><span class="search-icon"></span><input [ngModel]="query()" (ngModelChange)="scheduleSearch($event)" placeholder="Поиск по играм..." aria-label="Поиск по играм"></label>
+    <div class="filter-selects">
+      <label><span>Платформа</span><select [ngModel]="platform()" (ngModelChange)="platform.set($event)" aria-label="Фильтр по платформе">@for (item of platforms; track item) { <option [value]="item">{{ item }}</option> }</select></label>
+      <label><span>Год</span><select [ngModel]="year()" (ngModelChange)="year.set($event)" aria-label="Фильтр по году"><option>Любой год</option><option>2025</option><option>2024</option><option>2023</option><option>2022</option></select></label>
+      <label><span>Сортировка</span><select [ngModel]="sort()" (ngModelChange)="sort.set($event)" aria-label="Сортировка"><option value="popular">Популярные</option><option value="rating">По рейтингу</option><option value="newest">Сначала новые</option><option value="alphabet">По алфавиту</option></select></label>
+      <label class="score-filter"><span>Рейтинг от {{ minScore() || '—' }}</span><input type="range" min="0" max="9" step="0.5" [ngModel]="minScore()" (ngModelChange)="minScore.set($event)" aria-label="Минимальный рейтинг"></label>
+    </div>
+  </div>
+  <div class="catalog-meta"><span><b>{{ sortedGames().length }}</b> игр найдено</span>@if (query() || genre() !== 'Все жанры' || platform() !== 'Все платформы' || year() !== 'Любой год' || minScore()) { <button type="button" class="reset-filter" (click)="clearFilters()">Сбросить фильтры <span>×</span></button> }</div>
+  @if (visibleGames().length) {
+    <div class="game-grid">
+      @for (game of visibleGames(); track game.id; let i = $index) {
+        <article class="game-card" [style.--card-accent]="game.accent" [style.--card-background]="game.color" [style.animation-delay.ms]="i * 65">
+          <a class="game-cover" [routerLink]="['/game', game.id]" [attr.aria-label]="'Открыть игру ' + game.title">
+            @if (game.badge) { <span class="game-badge">{{ game.badge }}</span> }
+            <span class="cover-title">{{ game.title }}</span><span class="cover-edition">{{ game.genre }} · {{ game.year }}</span>
+          </a>
+          <button type="button" class="favorite-button" [class.is-favorite]="hub.favorites().includes(game.id)" (click)="toggleFavorite(game.id, $event)" [attr.aria-label]="hub.favorites().includes(game.id) ? 'Убрать из избранного' : 'Добавить в избранное'">{{ hub.favorites().includes(game.id) ? '♥' : '♡' }}</button>
+          <div class="game-info"><div class="game-title-row"><a [routerLink]="['/game', game.id]" class="game-title">{{ game.title }}</a><span class="game-score">★ {{ game.score.toFixed(1) }}</span></div><div class="game-card-meta"><span>{{ game.genre }}</span><span class="meta-dot"></span><span>{{ game.players }} игроков</span></div><p>{{ game.description }}</p><div class="game-platforms">@for (item of game.platform; track item) { <span>{{ item }}</span> }</div></div>
+        </article>
+      }
+    </div>
+  } @else {
+    <div class="empty-state"><span>⌕</span><h3>Ничего не нашлось</h3><p>Попробуй изменить запрос или сбросить фильтры.</p><button class="button button-primary" (click)="clearFilters()">Сбросить фильтры</button></div>
+  }
+  @if (visibleCount() < sortedGames().length) { <button type="button" class="load-more" (click)="visibleCount.update(count => count + 4)">Показать ещё <span>↓</span></button> }
+</section>
+
+<section class="journal-strip">
+  <div class="journal-copy"><div class="eyebrow">Game Hub · Новости</div><h2>Новости и заметки<br>об играх.</h2><p>Статьи о событиях, студиях и играх из каталога.</p><a class="button button-primary" routerLink="/news">В журнал </a></div>
+  <a class="journal-feature" [routerLink]="['/news', leadArticle.id]"><div class="journal-art"><img [src]="leadArticle.image" [alt]="'Иллюстрация к новости: ' + leadArticle.title"><span class="journal-art-caption">{{ leadArticle.date }}</span></div><h3>{{ leadArticle.title }}</h3></a>
+</section>
+
+<section class="community-banner"><div><span class="eyebrow">Личный кабинет</span><h2>Сохраняй любимые игры и отзывы.</h2></div><a class="button button-primary" [routerLink]="hub.isLoggedIn() ? '/profile' : '/register'">{{ hub.isLoggedIn() ? 'Открыть профиль' : 'Создать аккаунт' }}</a></section>

@@ -1,1 +1,55 @@
-/* You can add global styles to this file, and also import other style files */
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap');
+
+:root {
+  color-scheme: dark;
+  --bg: #111310;
+  --panel: #171915;
+  --surface: #1d201b;
+  --surface-raised: #242720;
+  --line: #686d60;
+  --button-border: #64695e;
+  --text: #f0f1eb;
+  --muted: #a4a69d;
+  --muted-2: #85897e;
+  --lime: #c8f169;
+  --lime-dark: #9dbc4d;
+  --lime-fill: #c8f169;
+  --lime-hover: #9dbc4d;
+  --display: 'Manrope', 'Segoe UI', sans-serif;
+  --mono: 'DM Mono', 'Cascadia Code', monospace;
+  --radius: 10px;
+  --radius-card: 14px;
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+  --bg: #f5f5f0;
+  --panel: #fff;
+  --surface: #eeefe9;
+  --surface-raised: #e6e8df;
+  --line: #85897e;
+  --button-border: #8e9488;
+  --text: #191b17;
+  --muted: #53574e;
+  --muted-2: #686d60;
+  --lime: #526e1e;
+  --lime-dark: #415719;
+  --lime-fill: #c8f169;
+  --lime-hover: #a4c65f;
+}
+
+* { box-sizing: border-box; }
+html { min-width: 320px; scroll-behavior: smooth; }
+body { min-width: 320px; margin: 0; background: var(--bg); color: var(--text); font-family: var(--display); font-size: 15px; line-height: 1.55; }
+button, input, textarea, select { font: inherit; }
+button, a, select { -webkit-tap-highlight-color: transparent; }
+button { color: inherit; }
+a { color: inherit; }
+::selection { color: #161912; background: var(--lime-fill); }
+:focus-visible { outline: 2px solid var(--lime); outline-offset: 3px; }
+:where(.top-search, .filter-panel, .game-card, .hero-feature, .empty-state, .journal-art, .community-banner, .auth-card, .demo-credentials, .game-hero, .gallery-image, .review-form, .score-card, .platform-card, .requirements-card, .news-card, .article-visual, .profile-about, .favorites-section, .profile-empty, .settings-note, .favorite-card, .related-card) { border-radius: var(--radius-card); }
+:where(.button, .demo-login, .favorite-button, .favorite-card > button, .gallery-controls button, .gallery-prev, .gallery-next, .genre-chip, .news-categories button, .theme-options button, .signout-button, .edit-button, .load-more, .menu-toggle) { border-radius: var(--radius); }
+.favorite-button, .favorite-card > button { border-radius: 50%; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}

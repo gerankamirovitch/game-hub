@@ -1,0 +1,15 @@
+@if (selected(); as article) {
+  <article class="article-page">
+    <div class="breadcrumbs"><a routerLink="/">Главная</a><span>/</span><a routerLink="/news">Новости</a><span>/</span><span>{{ article.category }}</span></div>
+    <div class="article-heading"><span class="eyebrow">{{ article.category }} <i>·</i> {{ article.date }}</span><h1>{{ article.title }}</h1><p>{{ article.excerpt }}</p><div class="article-author"><span class="author-avatar">GH</span><div><b>Редакция Game Hub</b><span>{{ article.readTime }} чтения</span></div></div></div>
+    <figure class="article-visual"><img class="article-visual-image" [src]="article.image" [alt]="'Иллюстрация к новости: ' + article.title"><figcaption class="article-visual-title">{{ article.sourceName }}</figcaption></figure>
+    <div class="article-body"><p class="article-lead">{{ article.excerpt }}</p>@for (section of article.sections; track section.heading) { <section><h2>{{ section.heading }}</h2>@for (paragraph of section.paragraphs; track paragraph) { <p>{{ paragraph }}</p> }</section> }<p class="article-source">Материал подготовлен по данным первоисточника: <a [href]="article.sourceUrl" target="_blank" rel="noopener noreferrer">{{ article.sourceName }} ↗</a></p><a class="button button-primary" routerLink="/news">Ко всем новостям</a></div>
+  </article>
+} @else {
+  <div class="news-page">
+    <section class="news-hero"><div class="eyebrow">Game Hub · Новости</div><h1>Новости<br><em>игр.</em></h1><p>Новости, даты релизов и обновления — с источниками и без общих фраз.</p></section>
+    <section class="news-list-section"><div class="news-list-heading"><div><span class="eyebrow">Материалы</span><h2>Последние истории<span>.</span></h2></div><span class="article-count">{{ filteredArticles().length }}</span></div><div class="news-categories">@for (item of categories; track item) { <button type="button" [class.active]="category() === item" (click)="category.set(item)">{{ item }}</button> }</div>
+      @if (filteredArticles().length) { <div class="news-grid">@for (item of filteredArticles(); track item.id) { <a class="news-card" [routerLink]="['/news',item.id]"><div class="news-card-art"><img class="news-card-image" [src]="item.image" [alt]="'Иллюстрация к новости: ' + item.title"><span class="news-card-art-title">{{ item.category }}</span></div><div class="news-card-content"><div class="news-card-meta"><span>{{ item.date }}</span><span class="news-read-time">{{ item.readTime }}</span></div><h3>{{ item.title }}</h3><p>{{ item.excerpt }}</p><span class="news-card-source">Источник: {{ item.sourceName }}</span><span class="news-card-link">Читать материал ↗</span></div></a> }</div> } @else { <div class="news-empty">В этой категории пока нет материалов.</div> }
+    </section>
+  </div>
+}
